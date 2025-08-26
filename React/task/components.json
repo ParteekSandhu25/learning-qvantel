@@ -1,0 +1,13 @@
+{
+  "components": [
+    "accordion",
+    "3d-card",
+    "carousel",
+    "hero-scroll",
+    "floating-navbar",
+    "spotlight",
+    "tabs",
+    "sticky-scroll-reveal",
+    "glowing-stars"
+  ]
+}

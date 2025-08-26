@@ -1,0 +1,192 @@
+git help -g: shows multiple guid for all the commands.
+git help <command_name> : opens up the command description in the default browser.
+
+
+"""""""""""""""""Global Git Config Setup""""""""""""
+git config --global --list
+git config --global user.name "ParteekSandhu25"
+git config --global user.email "parteeksandhu2003@gmail.com"
+
+
+"""""""""""""""""Staging and Unstaing"""""""""""""""
+git status: to check the status
+git add .
+git add -A
+git rm --cached <file_name> : 	Stop tracking a file (untrack it permanently), (if you don't pass --cached parameter, then it will remove file from you disk storage as well)
+git restore --staged <filename>: Unstage a file (keep it tracked, just not staged), just don’t include it in this commit.”
+
+
+""""""""""""""""Commiting"""""""""""""""""
+git commit -m "message" 
+git commit -am "message" : express commit, usually staged and commit in one go (only for tracked files and directories)
+git commit --amend --no-edit:  replaces the most recent commit with the staged changes without changing its commit message. 
+git commit --amend : similar as above, it just opens the default editor to add the commit message (note: their is editing of commit message and sha, not new commit is added)
+NOTE: don't ammend commits in public repos
+
+
+""""""""""""""""Logging commits"""""""""""""""""""
+git log : shows all the logs in descriptive form
+git log --oneline: shows all the in line by line
+git log <since_id>..<untill_id> : Where since_id and until_id are the IDs of the range of commits you want to display.
+git log -n 5: list last 5 commits, (you can pass --oneline option to display them in single single lines)
+git log --oneline --decorate --graph --all : shows all the commits in a graphically pattern with branches name, if you don't pass 'all' tag then it will show only commits of the current branch
+git log --stat: descript form of commit logs, you can pass --oneline and 'n' options to make it looks less bulky and clean
+git log -p : most DETAILED view of the commits, shows full diff of each commit
+git log <directory name>: shows the list of the commits related to this directory only.
+git log --grep="<key>" : shows all the commit which has the 'key' in their commits.
+
+
+""""""""""""""""Pushing code"""""""""""""""""""""
+git push origin <branch_name>: normal
+git push -u origin <branch_name>: Use git push -u origin main the first time you push a branch to a remote. After that, simple git push and git pull will work without extra arguments.
+
+
+"""""""""""""""""UNDOING CHANGES IN A REPO""""""""""""""""""""
+NOTE: HEAD points to the final commit of the commit history
+DETACHED HEAD STATE: when we checkout particular commit using "git checkout <commit_id>" then the HEAD move to that commit id and known as detached HEAD state, (here you can make the changes, but when you move to the main branch those changes get lost, in order to save those changes we need to make a new branch)
+
+NOTE: when you're in DETACHED HEAD state, you're changes are not saved when you move back to master branch to save the commit done in detached state, we need to create a new branch before moving to other branch or main branch.
+
+git checkout <commit_id> <filename>: Restore a specific file from an old commit into your working directory.
+git checkout HEAD <filename>: "Undo changes in <filename> and bring it back to how it was in the last commit."
+
+git revert <commit_id>: The git revert command is used to reverse a commit by creating a new commit that undoes the changes introduced by a previous commit—without rewriting history.
+
+git reset <file_name>: unstage a particular file without deleting the modified content.
+git reset: unstage all the file without deleting the modified content in them.
+git reset --hard: remove all the changes from the stagging area, and also undo the changes done in the working directory (in simple word: delete all the uncommited changes)
+git reset <commit_id>: remove all the commits after this id from logs, and move all the changes to the unstage area, and to the working directory
+NOTE: this above command is usally used when you change many file and commit them into single option, but now you want that all these changes should be save into 4-5 or more commits, then you use this command, to remove the big commit, and add and commit the new changes in small chunks to enhance the readability of the commits
+git reset --hard <commit_id>: to move the HEAD back to particular commit, and all the commit and changes made after this commit would be deleted.
+
+git clean -n : it would show the dry run of acutal git clean "i.e., show which untracked files would be removed"
+git clean -f : forcelly remove all the untracked files
+git clean -f <path>: it will clean untrack file, but only within that particular path
+git clean -df : remove both untracked directories and files
+git clean -xf: remove all untracked files included that are mentioned in the .gitignore file
+
+
+
+"""""""""""""""""""""SSH""""""""""""""""""""""""'
+ssh-keygen -t rsa -b 4096 -C "Key pair generation demo": -t:- for which algo, -b:- how many number of bytes, -C:- comment for the keygen
+eval "$(ssh-agent -s)": adding the ssh agent
+ss-add ~/.ssh/id_rsa: to add the private key to the SSH agent
+> then copy you public key, and add it to the SSH in github/setting/add new ssh key
+git remote set-url origin <ssh_link>
+ssh-keygen -p : to set password (here you'll be always asked password while pushing you commits)
+
+
+"""""""""""""""""""""DIFF and MERGE TOOL"""""""""""""""""""""""""""""""""
+4 step configuration - adding path and prompts for difftool and mergetool in .gitconfig file using 'git config --global ..." command
+- git diff : show the differnce between the stagging area code and currect working directory
+- git diff HEAD: show the diference betweeen the last commit and the working directory code.
+- git diff --staged HEAD: differnec between code of stagging area and last commit
+- git diff <commit_id> HEAD: iykyk
+- git diff -- filename: to see the difference between the code of stagging area and working directory in a particular file
+- git diff master origin/master - master(local) , origin master(remote repo at github), and rest you know, all it is the difference
+
+NOTE: pass same arguments with difftool command to see the visual represent of differnece...
+- git difftool: show the visual representation of the differnce between the stagging area code and currect working directory
+- ,etc....
+
+NOTE: - staged and cached are same, in diff command
+      - HEAD^ or HEAD~1 - point to the commit just prior to the HEAD
+
+
+"""""""""""""""""""""""""""REMOTE COMMANDS""""""""""""""""""""""""""""""""
+git remote -v: shows the origin
+git remote show origin: shows origin in more descriptive form
+git remote add origin "<link>": add a remote origin ( if you wanna reanme origin, - then you can write your new name for origin, instead of origin , ex: git remote add newOrigin "<link>")
+git remote remove origin: removes origin
+
+
+""""""""""""""""""""""""""BRANCHESS""""""""""""""""""""""""""""""""""""""
+git branch : show the list of all the local branches
+git branch -r: show all remote branches
+git branch -a : show the list of all local and remote branches
+git branch <branch_name>: create a new branch which contains a clone of the branch from which it was created 
+git branch <branch_name> <baised_branch/parent_branch(whose commit history need to inherited)>:
+git branch -m <branch_oldname> <branch_newname>: to change the name of the existing branch
+git branch -d <branch_name> : deleting the particular branch
+git branch -D <branch_name> : deleting the particular branch forcefully, if it is not fully merged
+git checkout <branch_name>: switch the branch 
+git checkout -b <branch name>: create a new branch with the name: <branch name> and also switch to this newly create branch
+
+
+
+""""""""""""""""""""""""""""""MERGING BRANCHES""""""""""""""""""""""""""""""""""""
+FAST-FORWARD MERGE
+git merge <branch_name_to_me_merge> : it fast - forwardily merge the code this branch with the current working branch, (there should be no conflicts be there)
+NO-FAST-FORWARD MERGE
+git merge <branch_name> --no-ff: here a merge commit is created, this merge commit would become the HEAD of the main branch
+3 way merge:
+git merge <branch_name> -m "message": automatically merge similarly in case of no conflicts, it will merge the two branches, where work is done on both the branches
+
+NOTE: in case of merge conflicts you should resolve it manually...
+
+git cherry-pick <commit_id>: git cherry-pick is a very handy tool when you want to copy a specific commit from one branch to another — without merging the entire branch.
+
+
+
+""""""""""""""""""""""""""""REWRITING COMMIT HISTORY"""""""""""""""""""""""""""""""""""""""""""
+git rebase <BASE>: It moves your current branch’s commits on top of the specified <BASE> branch, creating a cleaner, linear history.
+NOTE: in case of conflicts, resolve them using mergeTool editor (p4merge) or you VS code also, and after resolving the all conflicts, type 'git rebase --continue'.
+
+git fetch: Downloads changes from the remote branch, but does NOT merge them. (in order to get the updated code, you need to write : git merge origin/master)
+git pull: Fetches changes AND automatically merges them into your current branch.
+git pull --rebase <remote> <branch_name>: It fetches changes from the remote branch and then rebases your local commits on top of them instead of merging. (you still would have code updated from remote and local both)
+
+git reflog: shows a log of all recent changes to your branch — including commits, resets, rebases, checkouts — even the ones you might have "lost".
+NOTE: git reflog lets you see and recover previous Git states, even if they're not in the visible commit history.
+
+IMPORTANT: recover the gits deleted by mistake:
+- see the commit id using the 'git reflog' command
+- now you can use 2 approach :
+      i> BRANCH: 
+            # you can move you HEAD to the commit till you want to recover the code, 
+            # then here create a new branch (this branch would inherit all the commit till now).
+            # then move the HEAD back to the master branch using (git checkout master).
+            # now merge the new branch in master branch i.e., git merge new-branch, now the master would point at the same as new-branch
+      ii> DIRECT:
+            # use 'git reset --hard <commit_id>' : commit_id is the commit till you want to recover you code, as this command would keep all the commit till this commit, and delete all the commit on the top of it, so eventually you'll get all the commits recoverd using this command.
+
+
+
+""""""""""""""""""""""""""""TAGGING""""""""""""""""""""""""""""""""""""""""
+lightweight tag: git tag <tag_name> : tag this <tag_name> to the lastest commit, in order to mark it to particular commit we need to pass the commit_id of that commit
+annotated tag: git tag -a <tag_name> -m "message" : similar working as above (-a : annotated)
+
+- git show <tag_name>: shows tag info
+- git tag --list: list all tags
+- git tag -l "key" : search and display all the tag which contain the 'key'.
+- git tag -d <tag_name> : to delete tag
+- you can update the tag also: see google to how to do it....
+- git push origin : <remote_tag_name> :- this command delete the pushed tags on your repo on github
+
+
+
+"""""""""""""""""""""""""""""STASH"""""""""""""""""""""""""""""""""""""
+git stash : to save you uncommited work (or tracked work) into stash area, so that you can work on different branches
+git stahs -u: to save untracked file also into the stash area
+git stash save "message": same as abvoe, just here you can add a message as well
+git stash show stash@{id}: show the details about stash, which file and how many line are added or deleted, etc
+
+git stash apply: merge the lastest stashed code which is at stash@{0}
+git stash apply stash@{id}: merge the code for particular stash id
+git stash drop : delete the lastest stash from the stash list, if you wanna delete particular stash , then pass the stash@{index}
+git stash pop stash@{id}: it apply and drop the stash in one go
+git stash clear : clear whole stash list in one go
+
+git stash branch <branch_name>: done four thing at once...
+      - create a new banch, 
+      - switch to this new branch, 
+      - and apply the latest stash to this branch, 
+      - and drop the lastest stash as well
+
+git stash --keep-index: Stashes your unstaged changes only — and leaves the staged changes (index) untouched.
+git stash --index: Stashes both unstaged AND staged changes, It then restores only the staged files back to the index, immediately (so that you  can work on them).
+
+
+
+"""""""""""""""""""""GITHUB FLAVOURED MARKDOWN""""""""""""""""""""""""""""""""
+link: https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax

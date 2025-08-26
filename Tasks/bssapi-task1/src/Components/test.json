@@ -1,0 +1,29 @@
+{
+ "description": "",
+ "key": "",
+ "name": "Table form",
+ "processId": "",
+ "version": 0,
+ "fields": [
+ {
+ "fieldType": "FormField",
+ "id": "table",
+ "name": "Table",
+ "overrideId": false,
+ "readOnly": false,
+ "required": false,
+ "type": "advanced-tile-table", 
+ "value": "",
+ "params": {
+ "advancedTileTableConfig": ${sct_tableData} 
+ }
+}
+ 
+ ],
+ "outcomes": [
+ {
+ "id": "submit",
+ "name": "Submit"
+ }
+ ]
+}
